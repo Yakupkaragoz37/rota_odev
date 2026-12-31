@@ -1,8 +1,8 @@
 # Görev 2 - Yapay Zekâ Model Analizi
 
-## Test Sonuçları
+## 1. Modelin Test Sonuçları
 
-| Örnek | Gerçek Sınıf | Tahmin | Güven | Sonuç |
+| Örnek | Gerçek Sınıf | Tahmin Edilen Sınıf | Güven Skoru | Sonuç |
 |---|---|---|---|---|
 | 1 | K | K | %93 | Doğru |
 | 2 | L | K | %84 | Yanlış |
@@ -11,26 +11,122 @@
 | 5 | L | L | %95 | Doğru |
 | 6 | O | K | %52 | Yanlış |
 
-## Accuracy Hesaplama
+## 2. Doğru ve Yanlış Tahminlerin Belirlenmesi
 
-Doğru tahmin sayısı: 3
+Doğru tahminler:
+- Örnek 1: Gerçek K, tahmin K.
+- Örnek 3: Gerçek O, tahmin O.
+- Örnek 5: Gerçek L, tahmin L.
 
-Toplam tahmin sayısı: 6
+Yanlış tahminler:
+- Örnek 2: Gerçek L, tahmin K.
+- Örnek 4: Gerçek K, tahmin L.
+- Örnek 6: Gerçek O, tahmin K.
 
-Accuracy = 3 / 6 = 0,50 = %50
+Toplam doğru tahmin sayısı 3, yanlış tahmin sayısı 3'tür.
 
-## Precision Hesaplama
+## 3. Accuracy Hesaplama
 
-[Buraya kendi hedef sınıfının hesaplamasını yaz.]
+Accuracy, modelin bütün tahminleri içerisindeki doğru tahminlerin oranını gösterir.
 
-## İnsan Kontrolü
+Formül:
 
-Güven skoru %80'in altında olan 4 ve 6 numaralı örnekler insan kontrolüne gönderilir.
+Accuracy = Doğru Tahmin Sayısı / Toplam Tahmin Sayısı
 
-## Yüksek Güvenli Yanlış Tahmin
+Hesaplama:
 
-2 numaralı örnekte gerçek sınıf L, tahmin K ve güven skoru %84'tür.
+Accuracy = 3 / 6
 
-## Değerlendirme
+Accuracy = 0,50
 
-Yüksek güven skoru her zaman doğru tahmin anlamına gelmez. Model benzer tabelaları karıştırabilir veya görüntü kalitesinden etkilenebilir.
+Sonuç:
+
+**Accuracy = %50**
+
+Model altı örneğin üçünü doğru sınıflandırmıştır. Bu sonuç modelin genel doğruluk oranının %50 olduğunu göstermektedir.
+
+## 4. Precision Hesaplama
+
+Precision, modelin belirli bir sınıf olarak tahmin ettiği örneklerin ne kadarının gerçekten o sınıfa ait olduğunu gösterir.
+
+Formül:
+
+Precision = TP / (TP + FP)
+
+TP: Doğru pozitif tahmin.
+
+FP: Yanlış pozitif tahmin.
+
+### Çift Numaralı Öğrenciler İçin Precision (K)
+
+Hedef sınıf: Kütüphane (K)
+
+K olarak tahmin edilen örnekler:
+- Örnek 1: Gerçek K, tahmin K. Doğru pozitif.
+- Örnek 2: Gerçek L, tahmin K. Yanlış pozitif.
+- Örnek 6: Gerçek O, tahmin K. Yanlış pozitif.
+
+TP = 1
+
+FP = 2
+
+Precision(K) = 1 / (1 + 2)
+
+Precision(K) = 1 / 3
+
+**Precision(K) = %33,33**
+
+### Tek Numaralı Öğrenciler İçin Precision (L)
+
+Hedef sınıf: Laboratuvar (L)
+
+L olarak tahmin edilen örnekler:
+- Örnek 4: Gerçek K, tahmin L. Yanlış pozitif.
+- Örnek 5: Gerçek L, tahmin L. Doğru pozitif.
+
+TP = 1
+
+FP = 1
+
+Precision(L) = 1 / (1 + 1)
+
+Precision(L) = 1 / 2
+
+**Precision(L) = %50**
+
+Öğrenci numarasının son rakamına göre yukarıdaki iki hesaplamadan yalnızca kendi senaryoma ait olanı esas alıyorum.
+
+## 5. İnsan Kontrolüne Gönderilecek Örnekler
+
+Sistemde güven skoru %80 ve üzerinde olan tahminler otomatik kabul edilmektedir. %80'in altındaki tahminler insan kontrolüne gönderilmektedir.
+
+- Örnek 1: %93, otomatik kabul.
+- Örnek 2: %84, otomatik kabul.
+- Örnek 3: %92, otomatik kabul.
+- Örnek 4: %55, insan kontrolü.
+- Örnek 5: %95, otomatik kabul.
+- Örnek 6: %52, insan kontrolü.
+
+İnsan kontrolüne gönderilecek örnekler 4 ve 6'dır.
+
+## 6. Yüksek Güven Skoruna Rağmen Yanlış Tahmin
+
+Örnek 2'de gerçek sınıf L olmasına rağmen model K tahmininde bulunmuştur. Modelin güven skoru %84'tür.
+
+Bu örnek, modelin yüksek güven skoruyla yanlış tahmin yapabileceğini göstermektedir.
+
+## 7. Yüksek Güven Skoru Neden Her Zaman Doğru Sonuç Anlamına Gelmez?
+
+Güven skoru modelin kendi tahminine ilişkin güven düzeyini ifade eder. Ancak bu değer tahminin kesinlikle doğru olduğunu kanıtlamaz.
+
+Model yetersiz eğitim verisi, benzer tabelalar, kötü ışıklandırma, bulanık görüntüler veya farklı açılardan çekilmiş fotoğraflar nedeniyle yanlış sınıflandırma yapabilir.
+
+Bu nedenle yalnızca güven skoruna bakmak yeterli değildir. Özellikle yüksek güvenli yanlış tahminler de test edilmeli ve modelin performansı düzenli olarak değerlendirilmelidir.
+
+## 8. Genel Değerlendirme
+
+Modelin doğruluk oranı %50'dir. Bu sonuç modelin geliştirilmesi gerektiğini göstermektedir.
+
+Güven skoru %80'in altında olan örneklerin insan kontrolüne gönderilmesi hatalı kararların azaltılmasına yardımcı olabilir. Ancak ikinci örnekte görüldüğü gibi yüksek güven skoruyla yanlış tahmin yapılabildiğinden, insan kontrolü yalnızca düşük güven skorlarıyla sınırlandırılmamalıdır.
+
+Modelin güvenilirliğini artırmak için daha fazla ve çeşitli tabela görüntüsüyle test yapılmalı, yanlış sınıflandırmalar incelenmeli ve gerektiğinde model yeniden eğitilmelidir.
