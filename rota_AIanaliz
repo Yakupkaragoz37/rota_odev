@@ -1,0 +1,36 @@
+# Görev 2 - Yapay Zekâ Model Analizi
+
+## Test Sonuçları
+
+| Örnek | Gerçek Sınıf | Tahmin | Güven | Sonuç |
+|---|---|---|---|---|
+| 1 | K | K | %93 | Doğru |
+| 2 | L | K | %84 | Yanlış |
+| 3 | O | O | %92 | Doğru |
+| 4 | K | L | %55 | Yanlış |
+| 5 | L | L | %95 | Doğru |
+| 6 | O | K | %52 | Yanlış |
+
+## Accuracy Hesaplama
+
+Doğru tahmin sayısı: 3
+
+Toplam tahmin sayısı: 6
+
+Accuracy = 3 / 6 = 0,50 = %50
+
+## Precision Hesaplama
+
+[Buraya kendi hedef sınıfının hesaplamasını yaz.]
+
+## İnsan Kontrolü
+
+Güven skoru %80'in altında olan 4 ve 6 numaralı örnekler insan kontrolüne gönderilir.
+
+## Yüksek Güvenli Yanlış Tahmin
+
+2 numaralı örnekte gerçek sınıf L, tahmin K ve güven skoru %84'tür.
+
+## Değerlendirme
+
+Yüksek güven skoru her zaman doğru tahmin anlamına gelmez. Model benzer tabelaları karıştırabilir veya görüntü kalitesinden etkilenebilir.
