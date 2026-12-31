@@ -1,0 +1,33 @@
+# Görev 4 - Bireysel Değerlendirme
+
+## 1. Tabela Tanıma
+
+Denetimli öğrenme kullanılabilir. Etiketlenmiş tabela fotoğraflarıyla model eğitilebilir.
+
+## 2. CNN ve Aktarımlı Öğrenme
+
+CNN görüntülerdeki özellikleri öğrenerek tabelaları sınıflandırabilir. Aktarımlı öğrenme ile önceden eğitilmiş bir model kampüs tabelalarına uyarlanabilir.
+
+## 3. ELIZA ve Büyük Dil Modelleri
+
+ELIZA belirli kelime ve kurallara dayalı cevaplar verir. Büyük dil modelleri ise geniş veri kümelerinden öğrendikleri dil örüntüleriyle bağlama uygun cevaplar oluşturur.
+
+## 4. Kural Tabanlı Sistemler
+
+Kapalı bağlantı kontrolü, rota doğrulama ve eksik hedef bilgisi durumlarında tercih edilebilir.
+
+## 5. Yanlış Yönlendirmeyi Önleme
+
+Güncel harita, bağlantı doğrulama, BFS algoritması ve insan kontrolü kullanılmalıdır.
+
+## 6. Kişisel Verilerin Korunması
+
+Gereksiz veri toplanmamalı, veriler şifrelenmeli, yetkisiz erişim engellenmeli ve kullanıcı izinleri alınmalıdır.
+
+## 7. Deneylerde Karşılaşılan En Önemli Hata
+
+Modelin %84 güven skoruyla yanlış tahmin yapması önemli bir hata olarak değerlendirilmiştir.
+
+## 8. İnsan Kontrolü Gerektiren Durumlar
+
+Düşük güven skorları, görüntü belirsizliği, harita-tabela uyuşmazlığı ve doğrulanamayan rotalar insan kontrolüne gönderilmelidir.
