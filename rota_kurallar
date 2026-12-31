@@ -1,0 +1,48 @@
+# Görev 1 - Kampüs Rotası ve Karar Kuralları
+
+## Kampüs Noktaları
+
+- G: Giriş
+- D: Danışma
+- A: Asansör
+- K: Kütüphane
+- L: Laboratuvar
+- O: Öğrenci İşleri
+
+## Bağlantılar
+
+G-D, G-A, D-K, D-O, A-L, A-O, K-L.
+
+Her bağlantı çift yönlüdür ve maliyeti 1 adımdır.
+
+## Tüm Bağlantılar Açıkken
+
+[Buraya kendi senaryona ait ilk rotayı ve adım sayısını yaz.]
+
+## Kapalı Bağlantı Durumunda
+
+[Buraya kendi senaryona ait alternatif rotayı ve adım sayısını yaz.]
+
+## BFS ve DFS Karşılaştırması
+
+BFS, ağırlıksız graflarda en kısa yolu bulur. DFS ise bir yönde derinlemesine ilerlediği için her zaman en kısa yolu garanti etmez.
+
+Bu problemde BFS daha uygundur. Çünkü bütün bağlantıların maliyeti eşittir.
+
+## IF-THEN Karar Kuralları
+
+### Kural 1: Kapalı Bağlantı
+
+IF rota üzerindeki bağlantı kapalıysa,
+
+THEN kapalı bağlantı kullanılmaz ve alternatif en kısa rota hesaplanır.
+
+### Kural 2: Hedef Belirtilmemesi
+
+IF kullanıcı hedef belirtmemişse,
+
+THEN sistem kullanıcıya gitmek istediği yeri sorar.
+
+## Senaryoda Kuralların Çalışması
+
+Kapalı bağlantı kullanılamadığında alternatif rota önerilir. Hedef belirtilmediğinde kullanıcıdan açıklama istenir.
