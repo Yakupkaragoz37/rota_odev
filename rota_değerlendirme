@@ -1,0 +1,73 @@
+# Görev 4 - Bireysel Değerlendirme
+
+## 1. Tabela Tanıma İşlemi İçin Hangi Makine Öğrenmesi Türü Kullanılabilir?
+
+Kampüs tabelalarını tanımak için denetimli öğrenme kullanılabilir. Denetimli öğrenmede modele önceden etiketlenmiş fotoğraflar gösterilir. Örneğin kütüphane, laboratuvar ve öğrenci işleri tabelalarının fotoğrafları ayrı sınıflara ayrılır. Model bu fotoğraflardan öğrendiklerini kullanarak yeni görüntülerdeki tabelaları sınıflandırabilir.
+
+## 2. CNN ve Aktarımlı Öğrenme Bu Sistemde Nasıl Kullanılabilir?
+
+CNN (Evrişimsel Sinir Ağı), görüntülerdeki renk, kenar, şekil ve sembol gibi özellikleri öğrenerek tabelaları tanıyabilir. Böylece kampüsteki yön tabelalarının hangi noktayı gösterdiğini belirleyebilir.
+
+Aktarımlı öğrenmede ise daha önce büyük görüntü veri kümeleriyle eğitilmiş bir model kullanılır. Bu model kampüs tabelalarının fotoğraflarıyla yeniden eğitilerek sisteme uyarlanabilir. Böylece sıfırdan model eğitmeye göre daha az veri ve zaman gerekebilir.
+
+## 3. 1966 Yılında Geliştirilen ELIZA ile Günümüzdeki Büyük Dil Modelleri Arasındaki Temel Fark Nedir?
+
+ELIZA, belirli kelimelere ve hazır cevap kalıplarına göre çalışan kural tabanlı bir sohbet programıdır. Kullanıcının yazdığı ifadeleri belirli kurallara göre değerlendirerek cevap verir.
+
+Günümüzdeki büyük dil modelleri ise çok büyük metin veri kümelerinden dil örüntülerini öğrenir. Kullanıcının yazdıklarını bağlam içerisinde değerlendirerek daha farklı, kapsamlı ve doğal cevaplar oluşturabilir. Temel fark, ELIZA'nın önceden belirlenmiş kurallara dayanması, büyük dil modellerinin ise öğrenilmiş dil örüntülerinden yararlanmasıdır.
+
+## 4. Kampüs Rehberinde Hangi Durumlarda Kural Tabanlı Sistemler Tercih Edilebilir?
+
+Kural tabanlı sistemler, belirli ve kesin kuralların uygulanması gereken durumlarda tercih edilebilir.
+
+Örneğin:
+- Bir bağlantı kapalıysa sistem o bağlantıyı kullanmamalıdır.
+- Kullanıcı hedefini belirtmemişse sistem önce hedefini sormalıdır.
+- Haritada bulunmayan bir konum için rota uydurulmamalıdır.
+- Önerilen rotadaki bütün bağlantılar kontrol edilmelidir.
+- Yetkisiz veya güvenli olmayan alanlara yönlendirme yapılmamalıdır.
+
+Bu kurallar sistemin daha kontrollü ve güvenilir çalışmasını sağlar.
+
+## 5. Yapay Zekânın Yanlış Yönlendirme Yapması Nasıl Önlenebilir?
+
+Yanlış yönlendirmeyi önlemek için kampüs haritası güncel tutulmalıdır. Kapalı bağlantılar sisteme zamanında bildirilmelidir. Rota hesaplamalarında BFS gibi en kısa yolu bulabilen algoritmalar kullanılmalıdır.
+
+Ayrıca yapay zekânın önerdiği rotadaki bağlantılar tek tek doğrulanmalıdır. Haritada bulunmayan yerler için tahmin yapılmamalıdır. Tabelaların yanlış tanınması veya sistemin emin olmadığı durumlarda insan kontrolüne başvurulmalıdır.
+
+## 6. Kullanıcıların Kişisel Verilerini Korumak İçin Hangi Önlemler Alınmalıdır?
+
+Kullanıcıların kişisel verilerini korumak için yalnızca gerekli bilgiler toplanmalıdır. Kullanıcıların izni olmadan kişisel bilgiler paylaşılmamalıdır.
+
+Alınabilecek önlemler:
+- Kişisel veriler şifrelenmelidir.
+- Öğrenci numarası ve kimlik bilgileri korunmalıdır.
+- Sisteme yalnızca yetkili kişilerin erişmesi sağlanmalıdır.
+- Kullanıcıların konum bilgileri gereksiz yere kaydedilmemelidir.
+- Veriler ihtiyaç sona erdiğinde silinmelidir.
+- Veri güvenliği düzenli olarak kontrol edilmelidir.
+
+## 7. Gerçekleştirilen Deneylerde Karşılaşılan En Önemli Hata Nedir?
+
+Deneylerde karşılaşılan en önemli hata, yapay zekâ modelinin yüksek güven skoruna rağmen yanlış tahmin yapabilmesidir.
+
+Örneğin 2 numaralı testte gerçek sınıf L olmasına rağmen model K tahmini yapmıştır. Modelin güven skoru %84'tür. Bu durum yüksek güven skorunun her zaman doğru tahmin anlamına gelmediğini göstermektedir.
+
+Bu nedenle yalnızca güven skoruna bakılarak bütün tahminlerin doğru olduğu kabul edilmemelidir.
+
+## 8. Sistemin Hangi Durumlarda İnsan Kontrolüne İhtiyaç Duyacağı Açıklayınız.
+
+Kampüs rehberi aşağıdaki durumlarda insan kontrolüne ihtiyaç duyabilir:
+
+- Tabela görüntüsü bulanık veya okunaksız olduğunda.
+- Modelin güven skoru düşük olduğunda.
+- Birbirine benzeyen tabelalar karıştırıldığında.
+- Harita bilgileri ile tabela bilgileri uyuşmadığında.
+- Bağlantıların açık veya kapalı olduğu doğrulanamadığında.
+- Kullanıcı güvenli olmayan veya haritada bulunmayan bir rota istediğinde.
+
+İnsan kontrolü sayesinde yanlış yönlendirmeler azaltılabilir ve kullanıcıların güvenliği artırılabilir.
+
+## Genel Sonuç
+
+Bu çalışma sonucunda yapay zekâ destekli kampüs rehberinin ziyaretçilere yardımcı olabileceği görülmüştür. Ancak sistemin doğru çalışması için güncel harita bilgileri, uygun algoritmalar, doğru tabela tanıma ve insan kontrolü birlikte kullanılmalıdır. Yapay zekâ tek başına her zaman doğru karar veremeyeceği için güvenilirlik kontrolleri önemlidir.
