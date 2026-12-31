@@ -1,6 +1,8 @@
 # Görev 1 - Kampüs Rotası ve Karar Kuralları
 
-## Kampüs Noktaları
+## 1. Kampüs Haritası
+
+Kampüste bulunan noktalar:
 
 - G: Giriş
 - D: Danışma
@@ -9,40 +11,125 @@
 - L: Laboratuvar
 - O: Öğrenci İşleri
 
-## Bağlantılar
+Noktalar arasındaki çift yönlü bağlantılar:
 
-G-D, G-A, D-K, D-O, A-L, A-O, K-L.
+- G-D
+- G-A
+- D-K
+- D-O
+- A-L
+- A-O
+- K-L
 
-Her bağlantı çift yönlüdür ve maliyeti 1 adımdır.
+Her bağlantının maliyeti 1 adımdır. Listede bulunmayan bağlantılar mevcut değildir.
 
-## Tüm Bağlantılar Açıkken
+## 2. Tüm Bağlantılar Açıkken En Kısa Rota
 
-[Buraya kendi senaryona ait ilk rotayı ve adım sayısını yaz.]
+### Çift Numaralı Öğrenciler
 
-## Kapalı Bağlantı Durumunda
+Hedef: Kütüphane (K)
 
-[Buraya kendi senaryona ait alternatif rotayı ve adım sayısını yaz.]
+En kısa rota:
 
-## BFS ve DFS Karşılaştırması
+G → D → K
 
-BFS, ağırlıksız graflarda en kısa yolu bulur. DFS ise bir yönde derinlemesine ilerlediği için her zaman en kısa yolu garanti etmez.
+Adım sayısı: 2
 
-Bu problemde BFS daha uygundur. Çünkü bütün bağlantıların maliyeti eşittir.
+Açıklama: Girişten Danışmaya, Danışmadan Kütüphaneye gidilir. Toplam iki bağlantı kullanılır.
 
-## IF-THEN Karar Kuralları
+### Tek Numaralı Öğrenciler
 
-### Kural 1: Kapalı Bağlantı
+Hedef: Laboratuvar (L)
 
-IF rota üzerindeki bağlantı kapalıysa,
+En kısa rota:
 
-THEN kapalı bağlantı kullanılmaz ve alternatif en kısa rota hesaplanır.
+G → A → L
 
-### Kural 2: Hedef Belirtilmemesi
+Adım sayısı: 2
 
-IF kullanıcı hedef belirtmemişse,
+Açıklama: Girişten Asansöre, Asansörden Laboratuvara gidilir. Toplam iki bağlantı kullanılır.
 
-THEN sistem kullanıcıya gitmek istediği yeri sorar.
+## 3. Kapalı Bağlantı Durumunda Alternatif En Kısa Rota
 
-## Senaryoda Kuralların Çalışması
+### Çift Numaralı Öğrenciler
 
-Kapalı bağlantı kullanılamadığında alternatif rota önerilir. Hedef belirtilmediğinde kullanıcıdan açıklama istenir.
+Hedef: Kütüphane (K)
+
+Kapalı bağlantı: D-K
+
+Alternatif en kısa rota:
+
+G → A → L → K
+
+Adım sayısı: 3
+
+Açıklama: Danışma ile Kütüphane arasındaki bağlantı kapalı olduğu için bu bağlantı kullanılmaz. Girişten Asansöre, Asansörden Laboratuvara ve Laboratuvardan Kütüphaneye gidilir.
+
+### Tek Numaralı Öğrenciler
+
+Hedef: Laboratuvar (L)
+
+Kapalı bağlantı: A-L
+
+Alternatif en kısa rota:
+
+G → D → K → L
+
+Adım sayısı: 3
+
+Açıklama: Asansör ile Laboratuvar arasındaki bağlantı kapalı olduğu için bu bağlantı kullanılmaz. Girişten Danışmaya, Danışmadan Kütüphaneye ve Kütüphaneden Laboratuvara gidilir.
+
+## 4. Rota Sonuçlarının Karşılaştırılması
+
+| Öğrenci grubu | Tüm bağlantılar açık | Kapalı bağlantı | Alternatif rota |
+|---|---|---|---|
+| Çift | G-D-K (2 adım) | D-K | G-A-L-K (3 adım) |
+| Tek | G-A-L (2 adım) | A-L | G-D-K-L (3 adım) |
+
+Her iki senaryoda da kapalı bağlantı nedeniyle en kısa rota bir adım uzamaktadır.
+
+## 5. BFS ve DFS Algoritmalarının Karşılaştırılması
+
+### BFS (Breadth-First Search)
+
+BFS, genişlik öncelikli arama algoritmasıdır. Başlangıç noktasından hareket ederek önce bir adım uzaklıktaki noktaları, ardından iki adım uzaklıktaki noktaları ziyaret eder.
+
+Ağırlıksız graflarda en az kenar sayısına sahip yolu bulmayı garanti eder.
+
+### DFS (Depth-First Search)
+
+DFS, derinlik öncelikli arama algoritmasıdır. Bir yönde ilerleyebildiği kadar ilerler ve daha sonra geri dönerek diğer bağlantıları inceler.
+
+DFS bir hedefe ulaşabilir ancak her zaman en kısa yolu bulmayı garanti etmez.
+
+### Bu Problem İçin Hangi Algoritma Daha Uygundur?
+
+Bu problemde BFS algoritması daha uygundur. Çünkü bütün bağlantıların maliyeti eşittir ve amaç girişten hedef noktaya en az adımla ulaşmaktır.
+
+BFS, bağlantıları katmanlar halinde inceleyerek ilk bulunan hedef yolunun en kısa olmasını sağlar.
+
+## 6. IF-THEN Karar Kuralları
+
+### Kural 1: Bağlantının Kapalı Olması
+
+IF kullanıcının gitmek istediği rotada bulunan bağlantı kapalıysa,
+
+THEN sistem kapalı bağlantıyı kullanmamalı, bu bağlantıyı graf üzerinden çıkarmalı ve BFS algoritmasıyla alternatif en kısa rotayı hesaplamalıdır.
+
+### Kural 2: Kullanıcının Hedef Belirtmemesi
+
+IF kullanıcı gitmek istediği hedef noktayı belirtmemişse,
+
+THEN sistem herhangi bir rota oluşturmamalı ve kullanıcıya hangi noktaya gitmek istediğini sormalıdır.
+
+## 7. Kuralların Kendi Senaryomda Çalışması
+
+Çift numaralı öğrenci senaryosunda D-K bağlantısı kapalı olduğunda sistem bu bağlantıyı kullanmaz ve G-A-L-K rotasını önerir. Bu rota toplam 3 adımdır.
+
+Tek numaralı öğrenci senaryosunda A-L bağlantısı kapalı olduğunda sistem G-D-K-L rotasını önerir. Bu rota da toplam 3 adımdır.
+
+Kullanıcı hedefini belirtmediğinde ise sistem doğrudan rota önermek yerine hedef bilgisini sorar.
+
+## 8. Genel Sonuç
+
+Kampüs rehberinde en kısa rotayı bulmak için BFS algoritması kullanılmalıdır. Kapalı bağlantılar rota hesaplamasından çıkarılmalı ve kullanıcı hedefini belirtmediğinde açıklayıcı soru sorulmalıdır. Böylece daha doğru ve güvenilir yönlendirme yapılabilir.
